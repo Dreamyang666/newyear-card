@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 年末卡片</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    background: radial-gradient(120% 75% at 50% 32%, #cf1b2c 0%, #a80f1c 46%, #7a0a12 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  /* 背景纹理与光斑 */
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(255,255,255,.07), transparent 42%),
+      radial-gradient(circle at 82% 74%, rgba(255,255,255,.05), transparent 46%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.018) 0 2px, transparent 2px 5px);
+    pointer-events: none;
+  }
+  .dot { position: absolute; border-radius: 50%; background: rgba(255, 220, 200, .28); filter: blur(.4px); animation: rise 12s linear infinite; }
+  @keyframes rise { from { transform: translateY(110vh) scale(.6); opacity: 0; } 20% { opacity: .9; } to { transform: translateY(-12vh) scale(1.1); opacity: 0; } }
+
+  /* 卡片 */
+  .card {
+    position: relative; width: min(430px, 86vw); min-height: 300px;
+    padding: 30px 26px 26px;
+    background:
+      radial-gradient(circle at 28% 12%, rgba(255,255,255,.9), transparent 46%),
+      linear-gradient(160deg, #fbf7ec 0%, #f4eee0 58%, #efe7d6 100%);
+    border: 2px solid #e7c684; border-radius: 10px;
+    box-shadow: 0 22px 50px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.65);
+    text-align: center; animation: floaty 5s ease-in-out infinite;
+    transition: transform .45s cubic-bezier(.2,.9,.25,1.2);
+  }
+  @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-.3deg); } 50% { transform: translateY(-7px) rotate(.3deg); } }
+  .card.flip { animation: flip .55s ease; }
+  @keyframes flip { 0% { transform: rotateY(0) scale(1); } 50% { transform: rotateY(90deg) scale(.96); } 100% { transform: rotateY(0) scale(1); } }
+
+  .title { color: #c1121f; font-size: 21px; font-weight: 800; letter-spacing: 1px; }
+  .sub { margin-top: 9px; color: #8a6b4a; font-size: 12px; line-height: 1.7; min-height: 40px; }
+
+  /* 表情 */
+  .face { position: relative; width: 104px; height: 104px; margin: 16px auto 8px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #ffe9a8 0%, #f8cf6a 46%, #efa93c 100%);
+    box-shadow: inset -6px -8px 14px rgba(197,120,20,.28), 0 6px 14px rgba(120,60,0,.16);
+    animation: bob 3.2s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .eye { position: absolute; top: 30px; width: 26px; height: 30px; border-radius: 50%; background: #fff;
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,.12); transition: all .35s ease; }
+  .eye::after { content: ""; position: absolute; left: 8px; top: 9px; width: 11px; height: 13px; border-radius: 50%;
+    background: #3a2418; transition: all .35s ease; }
+  .eye.l { left: 20px; } .eye.r { right: 20px; }
+  .face.happy .eye { height: 13px; top: 36px; background: transparent; box-shadow: none; }
+  .face.happy .eye::after { display: none; }
+  .face.happy .eye { border-top: 5px solid #3a2418; border-radius: 50% 50% 0 0; background: transparent; }
+  .mouth { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    width: 22px; height: 17px; border-radius: 50%; background: #e8362f;
+    transition: all .35s ease; overflow: hidden; }
+  .face.happy .mouth { width: 52px; height: 30px; bottom: 14px; border-radius: 10px 10px 30px 30px; }
+  .mouth::after { content: ""; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
+    width: 26px; height: 18px; border-radius: 50%; background: #ff7b72; opacity: 0; transition: opacity .3s; }
+  .face.happy .mouth::after { opacity: 1; }
+  .blush { position: absolute; width: 16px; height: 9px; border-radius: 50%; background: #ff9d8a; opacity: 0; transition: opacity .35s; }
+  .blush.l { left: 6px; top: 62px; } .blush.r { right: 6px; top: 62px; }
+  .face.happy .blush { opacity: .85; }
+
+  /* 委屈／哭腔表情（过度拒绝后） */
+  .face.sad .eye { height: 26px; top: 32px; border-top: none; background: #fff; box-shadow: inset 0 -2px 4px rgba(0,0,0,.12); }
+  .face.sad .eye::after { top: 13px; height: 10px; }
+  .face.sad .mouth { width: 34px; height: 16px; bottom: 24px; background: transparent;
+    border-top: 5px solid #e8362f; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .face.sad .mouth::after { opacity: 0; }
+  .face.sad .blush { opacity: .5; }
+  .tear { position: absolute; width: 10px; height: 14px; background: linear-gradient(#bfe7ff, #6cc2f0);
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; opacity: 0; pointer-events: none; }
+  .tear.l { left: 24px; top: 50px; }
+  .tear.r { right: 24px; top: 50px; }
+  .face.sad .tear { animation: tearDrop 1.7s ease-in infinite; }
+  .face.sad .tear.r { animation-delay: .45s; }
+  @keyframes tearDrop { 0% { transform: translateY(0) scale(.5); opacity: 0; } 25% { opacity: 1; }
+    100% { transform: translateY(30px) scale(1.05); opacity: 0; } }
+
+  /* 按钮 */
+  .actions { display: flex; align-items: center; justify-content: flex-start; margin-top: 4px; min-height: 42px; }
+  .btn { border: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    color: #fff; background: #d92b2b; padding: 10px 22px; border-radius: 5px;
+    box-shadow: 0 4px 0 #a51d1d, 0 8px 16px rgba(0,0,0,.22); transition: transform .12s ease, box-shadow .12s ease; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #a51d1d, 0 4px 8px rgba(0,0,0,.18); }
+  .btn.ghost { background: #fff; color: #b3121a; border: 1px solid #e5b9b9; box-shadow: 0 3px 0 #e8cfcf; }
+  .btn.urge { animation: urge 1.15s ease-in-out infinite; }
+  @keyframes urge {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 0 #a51d1d, 0 8px 16px rgba(0,0,0,.22); }
+    50% { transform: scale(1.09); box-shadow: 0 6px 0 #a51d1d, 0 12px 22px rgba(0,0,0,.3); }
+  }
+
+  /* 会跑的拒绝标签 */
+  .dodge { position: absolute; left: 72%; top: 46%; transform: rotate(-6deg) scale(1);
+    transform-origin: center bottom;
+    background: rgba(120, 120, 120, .82); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 3px;
+    cursor: pointer; user-select: none;
+    transition: left .28s cubic-bezier(.3,1.4,.5,1), top .28s cubic-bezier(.3,1.4,.5,1),
+                transform .3s cubic-bezier(.3,1.4,.5,1);
+    white-space: nowrap; z-index: 3; }
+  .dodge:hover { background: rgba(90, 90, 90, .9); }
+  .dodge.shake { animation: shake .4s; }
+  @keyframes shake { 0%, 100% { transform: rotate(-6deg); } 25% { transform: rotate(6deg) translateX(-4px); } 75% { transform: rotate(-14deg) translateX(4px); } }
+
+  .tip { position: fixed; left: 50%; bottom: 12vh; transform: translateX(-50%);
+    background: rgba(0,0,0,.72); color: #fff; font-size: 12px; padding: 8px 18px; border-radius: 20px;
+    opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .tip.show { opacity: 1; }
+
+  /* 从上面落下来的贴纸 */
+  .sticker {
+    position: fixed; top: -14vh; left: 0; z-index: 200; pointer-events: none;
+    padding: 5px 12px; border-radius: 999px; font-weight: 800; letter-spacing: .5px;
+    color: #7a0a12; background: linear-gradient(160deg, #ffe9ad 0%, #f3b84a 100%);
+    box-shadow: 0 6px 14px rgba(0,0,0,.3); white-space: nowrap;
+    animation: stickerFall var(--dur, 2s) cubic-bezier(.32,.72,.55,1) forwards;
+  }
+  .sticker.emoji { background: transparent; box-shadow: none; padding: 0; }
+  @keyframes stickerFall {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    8%   { opacity: 1; }
+    76%  { opacity: 1; }
+    100% { transform: translate3d(var(--dx, 0), var(--dy, 82vh), 0) rotate(var(--rot, 0deg)); opacity: .95; }
+  }
+
+  .stamp { position: absolute; right: 16px; top: 14px; font-size: 10px; color: #c1121f; opacity: .5;
+    letter-spacing: 2px; transform: rotate(6deg); }
+
+  @media (max-width: 380px) { .card { padding: 24px 18px 20px; } .title { font-size: 18px; } }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="stamp" id="stamp">2026</div>
+    <div class="title" id="title">2026 的最后一晚，跟我一起跨年吧 🎆</div>
+    <div class="sub" id="sub">这一年你一个人扛了太多，<br>最后一晚，别再一个人过了。</div>
+
+    <div class="face" id="face">
+      <div class="eye l"></div>
+      <div class="eye r"></div>
+      <div class="blush l"></div>
+      <div class="blush r"></div>
+      <div class="tear l"></div>
+      <div class="tear r"></div>
+      <div class="mouth"></div>
+    </div>
+
+    <div class="dodge" id="dodge">现在拒绝</div>
+
+    <div class="actions">
+      <button class="btn" id="mainBtn">我愿意</button>
+    </div>
+  </div>
+
+  <div class="tip" id="tip"></div>
+
+<script>
+  // 背景光点
+  (function () {
+    for (var i = 0; i < 16; i++) {
+      var d = document.createElement('div');
+      d.className = 'dot';
+      var s = 2 + Math.random() * 4;
+      d.style.width = s + 'px';
+      d.style.height = s + 'px';
+      d.style.left = (Math.random() * 100) + '%';
+      d.style.animationDelay = (-Math.random() * 12) + 's';
+      d.style.animationDuration = (9 + Math.random() * 8) + 's';
+      document.body.appendChild(d);
+    }
+  })();
+
+  var state = 0;            // 0 问题态  1 回答态
+  var dodgeCount = 0;
+  var dodgeScale = 1;       // 每拒绝一次就更大一点
+  var card = document.getElementById('card');
+  var title = document.getElementById('title');
+  var sub = document.getElementById('sub');
+  var face = document.getElementById('face');
+  var btn = document.getElementById('mainBtn');
+  var dodge = document.getElementById('dodge');
+  var tip = document.getElementById('tip');
+  var tipTimer = null;
+
+  var COPY = {
+    q: {
+      title: '2026 的最后一晚，跟我一起跨年吧 🎆',
+      sub: '这一年你一个人扛了太多，<br>最后一晚，别再一个人过了。',
+      btn: '我愿意'
+    },
+    a: {
+      title: '说好了，一起跨年 🎆',
+      sub: '2027 年的第一秒，<br>我第一个想到的是你。',
+      btn: '返回'
+    },
+    // 哄了很久才点「我愿意」时用
+    a2: {
+      title: '就知道你会来的 🥹',
+      sub: '谢谢你愿意陪我跨年。<br>新的一年，愿你的难都变成故事。',
+      btn: '返回'
+    }
+  };
+
+  // 过度拒绝后的哄骗与祈求，一条比一条卑微
+  var BEG = [
+    { title: '别这样嘛，就点一下下 🥺',
+      sub: '跨年就一个人多冷清，<br>你看这个表情都委屈了。',
+      btn: '好吧，我愿意' },
+    { title: '我错了，我不该让你拒绝的 🙏',
+      sub: '倒计时我一个人数，<br>你真的忍心吗？',
+      btn: '行吧，我愿意' },
+    { title: '求求你了，真的求求你了 🥹',
+      sub: '你不点，我就一直站在烟花的这一头等，<br>等到 2027 年也行。',
+      btn: '点吧，我愿意' },
+    { title: '我给你拜年了 🧧',
+      sub: '红包、奶茶、新年祝福，<br>你说什么都给你。',
+      btn: '我愿意（收下了）' }
+  ];
+
+  function showToast(msg) {
+    tip.textContent = msg;
+    tip.classList.add('show');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(function () { tip.classList.remove('show'); }, 1600);
+  }
+
+  var pleaded = false;      // 是否被哄过
+
+  function render(next) {
+    state = next;
+    card.classList.remove('flip');
+    void card.offsetWidth;           // 重新触发动画
+    card.classList.add('flip');
+
+    var c = state === 0 ? COPY.q : (pleaded ? COPY.a2 : COPY.a);
+    if (state === 1) pleaded = false;
+
+    title.textContent = c.title;
+    sub.innerHTML = c.sub;
+    btn.textContent = c.btn;
+    face.classList.toggle('happy', state === 1);
+    face.classList.remove('sad');
+    btn.classList.remove('urge');
+    clearStickers();
+    document.getElementById('stamp').textContent = state === 0 ? '2026' : '2027';
+
+    if (state === 0) {
+      // 回到问题态，把拒绝标签和放大状态复位
+      dodgeCount = 0;
+      dodgeScale = 1;
+      dodge.textContent = '现在拒绝';
+      dodge.style.left = '72%';
+      dodge.style.top = '46%';
+      dodge.style.zIndex = 3;
+      dodge.style.transform = 'rotate(-6deg) scale(1)';
+    }
+    dodge.style.display = state === 0 ? 'block' : 'none';
+  }
+
+  btn.addEventListener('click', function () {
+    if (state === 0) pleaded = dodgeCount >= 2;
+    render(state === 0 ? 1 : 0);
+  });
+
+  // 拒绝标签：先变大，大到一定程度就不再变大，改成贴纸从上面落下来
+  var RAIN_AT = 5;          // 点到第 5 次开始下贴纸
+  var RAIN_TEXTS = ['一定要同意', '跟我跨年', '跨年快乐', '别走嘛', '一起倒计时',
+                    '🎉', '✨', '🧧', '🎆', '❤️', '2027', '我等你'];
+
+  function rainStickers(n) {
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        setTimeout(function () {
+          var s = document.createElement('div');
+          var isEmoji = Math.random() < .34;
+          s.className = 'sticker' + (isEmoji ? ' emoji' : '');
+          s.textContent = RAIN_TEXTS[Math.floor(Math.random() * RAIN_TEXTS.length)];
+          s.style.left = (4 + Math.random() * 86) + '%';
+          if (isEmoji) { s.style.fontSize = (18 + Math.random() * 20) + 'px'; }
+          else { s.style.fontSize = (11 + Math.random() * 8) + 'px'; }
+          s.style.setProperty('--dx', (Math.random() * 70 - 35) + 'px');
+          s.style.setProperty('--dy', (74 + Math.random() * 24) + 'vh');
+          s.style.setProperty('--rot', (Math.random() * 46 - 23) + 'deg');
+          s.style.setProperty('--dur', (1.5 + Math.random() * 1.7) + 's');
+          document.body.appendChild(s);
+          setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 4600);
+        }, i * 80);
+      })(i);
+    }
+  }
+
+  function clearStickers() {
+    var list = document.querySelectorAll('.sticker');
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].parentNode) list[i].parentNode.removeChild(list[i]);
+    }
+  }
+
+  dodge.addEventListener('click', function () {
+    dodgeCount++;
+    if (dodgeCount >= RAIN_AT) {
+      // 不再变大了：缩回正常大小，开始下贴纸
+      dodgeScale = 1.15;
+      dodge.style.left = '50%';
+      dodge.style.top = '62%';
+      dodge.style.transform = 'translate(-50%, -50%) rotate(-6deg) scale(1.15)';
+      dodge.style.zIndex = 150;
+      dodge.textContent = '别拒绝了好不好 🥺';
+      rainStickers(16);
+      showToast('好啦好啦，贴纸都给你搬出来了 🎉');
+    } else {
+      dodge.textContent = '一定要同意';
+      dodgeScale = dodgeScale * 1.45;          // 每拒绝一次放大 45%
+      if (dodgeScale > 2) {
+        // 变大后固定在屏幕中央
+        dodge.style.left = '50%';
+        dodge.style.top = '50%';
+        dodge.style.transform = 'translate(-50%, -50%) rotate(-6deg) scale(' + dodgeScale.toFixed(2) + ')';
+        dodge.style.zIndex = 9999;
+      } else {
+        dodge.style.transform = 'rotate(-6deg) scale(' + dodgeScale.toFixed(2) + ')';
+        var left = 6 + Math.random() * 58;
+        var top = 40 + Math.random() * 40;
+        dodge.style.left = left + '%';
+        dodge.style.top = top + '%';
+      }
+    }
+    if (dodgeCount >= 2) {
+      // 过度拒绝：开始哄、开始求
+      var s = Math.min(BEG.length - 1, Math.floor((dodgeCount - 2) / 2));
+      title.textContent = BEG[s].title;
+      sub.innerHTML = BEG[s].sub;
+      btn.textContent = BEG[s].btn;
+      face.classList.remove('happy');
+      face.classList.add('sad');
+      btn.classList.add('urge');
+    }
+    if (dodgeCount === 3) {
+      showToast('一定要同意，一定要同意，一定要同意');
+    } else if (dodgeCount === RAIN_AT) {
+      showToast('再拒绝，贴纸就一直下 🎇');
+    }
+  });
+</script>
+</body>
+</html>
